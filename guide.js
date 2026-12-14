@@ -1,0 +1,168 @@
+
+const get=s=>document.querySelector(s);
+get('#split').oninput=e=>get('.frame').style.setProperty('--cut',e.target.value+'%');
+function choices(parent,data,select){
+ const buttons=data.map((row,i)=>{let b=document.createElement('button');b.textContent=row[0];b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',String(b===el)));select(row)};get(parent).appendChild(b);return b});buttons[0].click()
+}
+choices('.choices',[
+['Aqueduct','aqueduct','The closing gap','Time a jump onto the shoulder as it passes the arch. Let a climber remove armor or prepare grips before the ankle seals break. Leave a lower landing for players who miss.'],
+['Ford','river','At the waterline','A low arch and a dock put the foot in human scale. Spray should mark the actual footprint of danger. Keep the high bank readable through it and the citadel above it.'],
+['Aftermath','aftermath','A road of footprints','Hold the view after the last impact. A missing pier, shallow pools and broken trunks should still tell the story after all the particles have faded. Keep the path back to the tomb open.'],
+['Intact valley','valley','A sightline to the throne','Frame the city above the meandering water. Use the arches as a distance marker and the forest to reveal the King piece by piece. In the playable valley, a wooded spur hides the citadel until the road turns north.'],
+['Ruined valley','scar','A different way home','Break the span and the old temple while keeping the skyline intact. The next group enters a clean copy of the builders’ master world.']
+],r=>{get('#full').href=get('#plate').src=r[1]+'.png';get('#plate').alt=r[2]+'. '+r[3];get('#title').textContent=r[2];get('#copy').textContent=r[3]});
+const chapters=[...document.querySelectorAll('details')];
+function update(){get('#all').textContent=chapters.every(el=>el.open)?'Collapse all':'Expand all'}
+chapters.forEach(el=>el.ontoggle=update);get('#all').onclick=()=>{const state=chapters.some(el=>!el.open);chapters.forEach(el=>el.open=state);update()};
+
+
+const film = get('#raid')
+const scenes = [...document.querySelectorAll('#scenes button')]
+function showScene() {
+  const active = scenes.filter(b => +b.dataset.sec <= film.currentTime).at(-1)
+  scenes.forEach(b => b.setAttribute('aria-pressed', b === active))
+}
+function watch(t) {
+  stopReplay()
+  film.scrollIntoView({block:'center', behavior:'instant'})
+  film.currentTime = Math.min(t, 675.7)
+  film.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
+}
+scenes.forEach(b => b.onclick = () => watch(+b.dataset.sec))
+film.ontimeupdate = showScene
+showScene()
+
+// Shared landmarks pair the observed arrival times in the two runs.
+const places = [
+  ['High Barrows',404,72,0,0],
+  ['Elderwood',134,164,64,61],
+  ['Aqueduct',106,239,125,109],
+  ['Braided Ford',90,480,214,null],
+  ['Sunken City',371,330,null,194],
+  ['Oxbow',359,611,397,339],
+  ['Sun Ferry',555,553,435,381],
+  ['Citadel',501,236,541,481]
+]
+const chaptersByRoute = {
+  river:[
+    [0,0,'The hill stirs','Watch the tree on his shoulder. As the King pushes himself upright, the forest floor peels away and the raid scatters.'],
+    [64,1,'Among the firs','The trees put his size in perspective. Stay with a heel for the next opening or cut through the woods to get ahead.'],
+    [125,2,'Above the road','The aqueduct crosses his path at shoulder height. Reach the span before he does and you can try to board him.'],
+    [168,3,'West at the fork','The ridge divides the raid. On this run the King turns towards the teal banners and leaves the city standing.'],
+    [214,3,'A slip in the river','Look closely at his footing. The river takes a step out from under him. The raid gets a few seconds to close on his ankles.'],
+    [300,3,'Out of the water','There is a price to following his heels through the shallows. The shortest way back into the fight is across the bend.'],
+    [397,5,'The road turns','The two routes meet south of the ridge. From here every step he takes brings the citadel closer.'],
+    [435,6,'At the landing','The left seal is nearly gone. The moment it gives way, the King shifts his weight and the fight moves to the other side.'],
+    [479,6,'The last approach','One ankle still holds. Watch the party bunch up on the road as the ruins close in and he climbs towards the gate.'],
+    [541,7,'The last seal breaks','The second seal breaks. With 74 blocks left to the gate, the King goes down on one knee. Take the arm and hold on through the shake.'],
+    [611,7,'Inside the crown','The climbers have to break through the last layer of stone. The exposed rune is the only place to land the killing blow.'],
+    [632.2,7,'Back on his feet','Both seals reform at a quarter strength. The crown is open and he is walking again. The climbers have to finish the fight on the move.'],
+    [643,7,'The King falls','The killing blow comes 47 blocks short of the gate. His last movement is a hazard in its own right. Watch for the tomb in his chest.']
+  ],
+  city:[
+    [0,0,'A smaller company','Ten raiders wake the same King. This time the road takes them through the city, with both seals still intact.'],
+    [61,1,'Through the trees','The King cuts a path between the firs. A small party has to choose how many fighters it can spare to run ahead.'],
+    [109,2,'The first crossing','Look at how many sections have already come loose. Once he passes the arches, the raid has to find its next way up.'],
+    [137,4,'East at the fork','The gold route turns away from the water, following the old road between the ridge and the city wall.'],
+    [194,4,'Through the city','He walks straight into the streets. Roofs give the party a height advantage, until he takes the buildings apart.'],
+    [279,4,'Beyond the walls','The party has lost time in the streets. The two seals still hold as the road swings east towards the ferry.'],
+    [339,5,'The bend','The river route comes back into view. The spread of the city is behind them and the road is narrowing again.'],
+    [381,6,'The ferry landing','The citadel is in sight again. The party can cut across the bend to meet him before the last climb.'],
+    [428,6,'The uphill fight','With both ankles still protected, the raiders have to spend the last stretch of road breaking the seals.'],
+    [481,7,'The last defense','The King is nearly at the gate. The party has one last chance to bring him to his knees.'],
+    [566.7,7,'The gate falls','The right seal survives with 11% health and the left with 18%. The King breaks through and the ten raiders lose the defense.']
+  ]
+}
+const slider = get('#counter')
+const labels = places.map(([name,x,y,ford,city]) => {
+  const button = document.createElement('button')
+  button.textContent = name
+  button.style.left = x / 6.4 + '%'
+  button.style.top = y / 6.4 + '%'
+  button.onclick = () => {
+    const target = ford === null ? 'city' : city === null ? 'river' : branch
+    setRoute(target, target === 'river' ? ford : city)
+  }
+  get('#places').append(button)
+  return button
+})
+const tabs = [...document.querySelectorAll('.tabs button')]
+const path = samples => 'M' + samples.map(p => p[1]+','+p[2]).join(' ')
+const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0')
+let branch, rows, stops, current, frame, previous, replayTime
+function seek(seconds) {
+  slider.value = seconds
+  const t = slider.valueAsNumber
+  let i = rows.findIndex(r => r[0] > t)
+  if (i < 0) i = rows.length
+  const a = rows[i-1], b = rows[i] || a
+  const fraction = b === a ? 0 : (t-a[0])/(b[0]-a[0])
+  const x = a[1]+fraction*(b[1]-a[1]), y = a[2]+fraction*(b[2]-a[2])
+  get('#pin').setAttribute('transform', 'translate('+x+' '+y+')')
+  get('#track').setAttribute('d', path(rows.slice(0,i)) + ' L'+x+' '+y)
+  get('#readout').textContent = clock(t) + ' / ' + clock(+slider.max)
+  get('#left').textContent = a[3]+'%'
+  get('#right').textContent = a[4]+'%'
+  get('#fallen').textContent = a[6]
+  get('#prev').disabled = t === 0
+  get('#next').disabled = t >= +slider.max
+  const stop = stops.filter(r => r[0] <= t).at(-1)
+  if (stop === current) return
+  current = stop
+  labels.forEach((l,i) => l.setAttribute('aria-pressed', i === stop[1]))
+  get('#terrain').textContent = places[stop[1]][0] + '  /  ' + clock(stop[0])
+  get('#reach').textContent = stop[2]
+  get('#description').textContent = stop[3]
+}
+function setRoute(name,time) {
+  stopReplay()
+  branch = name
+  rows = journeys[name]
+  stops = chaptersByRoute[name]
+  const ford = name === 'river'
+  const opposite = ford ? journeys.city : journeys.river
+  slider.max = rows.at(-1)[0]
+  for (const id of ['#edge','#future']) get(id).setAttribute('d', path(rows))
+  get('#other').setAttribute('d', path(opposite.filter(p => p[0] >= (ford?135:165) && p[0] <= (ford?316:365))))
+  get('#finish').setAttribute('d', ford ? 'M508 369 L525 334' : '')
+  get('#party').textContent = ford ? '50 raiders · Film route' : '10 raiders · Separate playtest'
+  get('#jump').hidden = !ford
+  get('#context').textContent = ford ? 'Select a landmark or drag the slider to move the King.' : 'The city run has a route recording only. Switch to the ford for film.'
+  tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.trace === name))
+  seek(time)
+}
+function stopReplay() {
+  cancelAnimationFrame(frame)
+  frame = 0
+  get('#play').textContent = 'Play march'
+}
+function tick(now) {
+  replayTime += Math.min(0.1, (now-previous)/1000)*16
+  seek(replayTime)
+  previous = now
+  if (slider.valueAsNumber >= +slider.max) stopReplay()
+  else frame = requestAnimationFrame(tick)
+}
+tabs.forEach(b => b.onclick = () => {
+  if (b.dataset.trace === branch) return
+  const landmark = current[1]
+  const city = b.dataset.trace === 'city'
+  const next = landmark === 3 || landmark === 4 ? (city ? 4 : 3) : landmark
+  setRoute(b.dataset.trace, places[next][city?4:3])
+})
+get('#play').onclick = () => {
+  if (frame) return stopReplay()
+  film.pause()
+  if (slider.valueAsNumber >= +slider.max) seek(0)
+  replayTime = slider.valueAsNumber
+  previous = performance.now()
+  get('#play').textContent = 'Pause'
+  frame = requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopReplay() })
+get('#jump').onclick = () => watch(slider.valueAsNumber)
+get('#prev').onclick = () => { stopReplay(); seek(stops.filter(r => r[0] < slider.valueAsNumber).at(-1)?.[0] ?? 0) }
+get('#next').onclick = () => { stopReplay(); seek(stops.find(r => r[0] > slider.valueAsNumber)?.[0] ?? +slider.max) }
+get('#shortcuts').onchange = e => get('#sides').setAttribute('visibility', e.target.checked ? 'visible' : 'hidden')
+slider.oninput = () => { stopReplay(); seek(slider.valueAsNumber) }
+setRoute('river',231)

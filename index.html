@@ -1,40 +1,114 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The King’s March | Runeteria</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;--gold:#ebc37b;--ink:#0b1918;--line:#35443d;--h:Georgia,serif;color-scheme:dark}
-body{margin:0;color:#f8efdb;background:var(--ink);font:17px/1.6 "Segoe UI",sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #678078;background:transparent;padding:.5em .95em}button:hover,button[aria-pressed=true]{background:var(--gold);color:#142521;border-color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:3px}
-nav,main,footer{width:min(1250px,91%);margin:auto}
-nav,nav div,footer,.row,.labels,.caption{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{height:76px}nav div{gap:clamp(18px,3vw,50px);font-size:15px}nav a:hover,footer a:hover{color:var(--gold)}
-b,small,.key,.labels{font:bold 12px/1.45 "Segoe UI",sans-serif;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}b{display:flex;align-items:center;gap:14px}svg{width:34px}
-header{min-height:min(72vh,840px);display:flex;align-items:flex-end;background:linear-gradient(0deg,#0b1918 0%,transparent 46%),linear-gradient(60deg,#061311f7,#07171388 40%,transparent 70%),url(valley.png) center 12%/cover}
-header>div{margin:0 auto;width:min(1250px,91%);padding:100px 0 48px}h1,h2,h3,p,figure{margin:0}h1,h2,h3,summary{font:normal clamp(39px,4.6vw,71px)/1.06 var(--h);letter-spacing:-.037em;text-wrap:balance}h1{font-size:clamp(60px,7.6vw,120px);margin:14px 0}p{max-width:68ch;color:#c2cfc6}header p{max-width:47ch;font-size:clamp(18px,1.55vw,23px);color:#fff5de;text-shadow:0 1px 4px #000}
-.cta{display:inline-block;background:var(--gold);color:var(--ink);margin-top:28px;padding:12px 22px;font-weight:600}.cta:hover{background:#f9e3ac}.sub{margin-left:23px;border-bottom:1px solid #c6ac79}
-section{padding:82px 0 20px}h2{margin:12px 0 24px}.row{align-items:flex-end;margin-bottom:30px}.row h2{margin-bottom:0}.row p{max-width:47ch}img,video{display:block;width:100%;height:auto}video{background:black;aspect-ratio:16/9}.caption{align-items:start;margin:22px 0 14px}.caption p{font-size:16px;max-width:65ch}.caption a{color:var(--gold);white-space:nowrap}
-.frame{position:relative;--cut:53%;isolation:isolate}.frame img{aspect-ratio:16/9;object-fit:cover}.frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.frame i{position:absolute;left:var(--cut);top:0;bottom:0;border-left:2px solid #ffdf99;pointer-events:none}.labels{margin:14px 0 5px}input{width:100%;margin:0;accent-color:var(--gold);height:32px}
-#tour,.choices{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}#tour button{flex:auto;font-size:15px}#stop{max-width:84ch;min-height:4.5em;color:#e4dfcb}#stop strong{color:var(--gold)}.choices{margin:0 0 22px}.choices button{font-size:15px}.plates figcaption{display:grid;grid-template-columns:1fr 2fr;gap:24px;margin-top:26px}.plates h3{font-size:37px}.plates a{cursor:zoom-in}
-#design{margin-top:64px;border-top:1px solid var(--line)}summary{list-style:none;display:flex;align-items:center;gap:20px;cursor:pointer;padding:28px 0;font-size:clamp(25px,3vw,41px)}summary:after{content:'+';margin-left:auto;color:var(--gold)}details[open] summary:after{content:'−'}details{border-bottom:1px solid var(--line)}summary:hover{color:var(--gold)}article{width:min(950px,97%);margin:auto;padding-bottom:36px}article p,li{margin:1em 0;max-width:none;color:#c2cfc6}strong{color:#f8efd9}article h3{font-size:32px;margin-top:42px}table{width:100%;font-size:16px;border-collapse:collapse;min-width:540px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:14px 14px 14px 0;vertical-align:top}th,td:first-child{color:var(--gold)}td:first-child{width:21%}td{color:#d7dfd7}.scroll{overflow:auto;margin:24px 0}footer{margin:55px auto 0;padding-bottom:42px}#all{white-space:nowrap;font-size:15px}
-@media(max-width:760px){body{font-size:16px}nav{height:auto;padding:16px 0}nav div{font-size:14px;gap:14px}nav b{font-size:0;gap:0}header{background-position:64% center;min-height:60vh}header>div{padding:140px 0 18px}header p{font-size:17px}.row,.caption{display:grid;gap:18px}section{padding:58px 0 0}.plates figcaption{grid-template-columns:1fr;gap:10px}.plates h3{font-size:30px}#tour button{width:46%;font-size:14px}.choices button{flex:auto;font-size:14px;padding:.55em}.sub{display:inline-block;margin:16px 8px}.cta{padding:10px 13px}.labels{font-size:10px;gap:10px}summary{gap:12px}footer{font-size:14px}#all{justify-self:start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-size:.875rem}@media(max-width:760px){nav div,.choices button,#tour button,.labels{font-size:.875rem}}</style>
-<body id="top"><nav><b><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23 2 6 12 15 20 3 28 15 38 6 35 23Z M6 28H34"/><path d="m20 12 3 4-3 4-3-4z" fill="currentColor"/></svg>Runeteria</b><div><a href="#film">Demo</a><a href="#route">Valley</a><a href="#art">Studies</a><a href="#design">Design</a></div></nav>
-<header><div><small>Barrow King &nbsp; / &nbsp; World event &nbsp; / &nbsp; <span style="white-space:nowrap">10–100 players</span></small>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The King’s March | Runeteria</title>
+<meta name="description" content="Watch the Barrow King cross a living valley against 50 raiders, follow two recorded routes, and explore this Runeteria world event in development.">
+<meta property="og:title" content="The King’s March | Runeteria">
+<meta property="og:description" content="The King has risen. Fifty raiders stand between him and the citadel. Watch the full playtest and replay his route.">
+<meta property="og:image" content="https://alechilles.github.io/king-march/ford.jpg">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body id="top"><nav><b><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23 2 6 12 15 20 3 28 15 38 6 35 23Z M6 28H34"/><path d="m20 12 3 4-3 4-3-4z" fill="currentColor"/></svg>Runeteria</b><div><a href="#film">Film</a><a href="#route">Valley</a><a href="#art">Studies</a><a href="#design">Design</a></div></nav>
+<header><div><small>Barrow King &nbsp; / &nbsp; World event in development &nbsp; / &nbsp; <span style="white-space:nowrap">10–100 players</span></small>
 <h1>The King’s March</h1><p>He wants his throne back. The raid has the length of a valley to stop him. When the dust settles, you should be able to trace every step he took.</p>
-<a class="cta" href="#film">▶ &nbsp; Watch the demo</a><a class="sub" href="#route">Explore the valley</a></div></header>
+<a class="cta" href="#film">▶ &nbsp; Watch the 50-raider film</a><a class="sub" href="#route">Explore the valley</a></div></header>
 <main>
-<section id="film"><div class="row"><div><small>In-game prototype</small><h2>A walk through stone</h2></div><p>Follow the actual Barrow King rig down a nine-block grade, through a stand of firs and across a shallow ford. Watch the two halves of the limestone gate fall out of his path.</p></div>
-<video controls playsinline preload="metadata" src="March.mp4" poster="Still.jpg" aria-label="In-game traversal of the isolated test course"></video>
-<div class="caption"><p>The film combines two test runs. In 33 seconds the King traveled 148.5 blocks and left 17 prints. All six moving sections settled into world blocks. The server recorded no missed leg targets.</p><p>A straight test route supplies terrain heights and triggers each collapse. The foot solver tracks planted sole centers. Live terrain sensing, collision-driven fracture, combat and riders are future work.</p><a href="March.mp4">Open film</a></div></section>
-<section id="route"><div class="row"><div><small>Proposed battlefield</small><h2>One valley, six decisions</h2></div><p>A dedicated event world on the hub. Start with a 500 × 700 block playable area. Give every group sight of the citadel as they choose where to intercept the King.</p></div>
+<section id="film" aria-labelledby="watch">
+  <div class="row">
+    <div><small>Recorded in game &nbsp; / &nbsp; 11m 16s</small><h2 id="watch">The Braided Ford</h2></div>
+    <p>Fifty raiders draw the King into the river. By the time he drops to one knee, only 74 blocks separate him from his last stand at the gate.</p>
+  </div>
+  <div class="cinema">
+    <video id="raid" controls playsinline preload="none" poster="ford.jpg" src="ford.mp4" aria-label="One continuous 50-raider playtest with game audio" aria-describedby="film-note"></video>
+    <div id="scenes" aria-label="Jump to a scene">
+      <button data-sec="0"><span>00:00</span>Awakening</button>
+      <button data-sec="125"><span>02:05</span>Aqueduct</button>
+      <button data-sec="214"><span>03:34</span>The ford</button>
+      <button data-sec="435"><span>07:15</span>Sun Ferry</button>
+      <button data-sec="541"><span>09:01</span>The climb</button>
+      <button data-sec="611"><span>10:11</span>The crown</button>
+    </div>
+  </div>
+  <div class="caption film-caption">
+    <p id="film-note">One continuous local playtest with a mixed party of 50 simulated players. The cameras change throughout the fight. The audio comes from the game.</p>
+    <a href="https://github.com/Alechilles/king-march/releases/download/braided-ford/The.King.s.March.-.50.Raiders.mp4" id="original">Download full quality <span>MP4 · 1.85 GB</span></a>
+  </div>
+</section>
+<section id="route" aria-labelledby="route-title">
+  <div class="row">
+    <div><small>The battlefield &nbsp; / &nbsp; Route replay</small><h2 id="route-title">Two roads to the gate</h2></div>
+    <p>The gold banners lead into the city. Teal marks the ford. Compare two recorded marches, then follow the high paths to see where you could get ahead.</p>
+  </div>
+  <div id="replay">
+    <div id="atlas">
+      <img width="1920" height="1920" src="relief.webp" alt="Terrain survey. The King starts in the north, passes under the aqueduct and takes either the river in the west or the city in the middle. The routes join in the south and turn north towards the citadel.">
+      <svg viewBox="0 0 640 640" id="plot" aria-hidden="true">
+        <g id="sides" stroke-linejoin="round" fill="none">
+          <path d="M259 93 L240 109 218 129 201 154 191 171 185 192 185 218 185 260 195 260 M338 109 L325 137 316 160 299 184 282 203 279 209 273 233 260 232 254 223 254 260 244 260 M258 547 L279 544 309 537 326 539 350 547 365 530 408 511 420 491 452 491 M440 576 L448 576 475 576 475 560 480 560 478 550 460 546"/>
+        </g>
+        <path id="other" fill="none"/>
+        <path id="edge" fill="none"/>
+        <path id="future" fill="none"/>
+        <path id="track" fill="none"/>
+        <path id="finish" fill="none"/>
+        <g id="pin">
+          <circle r="14" fill="#401a16" stroke="#ffe39d" stroke-width="2.5"/>
+          <path d="M-8 -5 -3 -1 0 -8 3 -1 8 -5 6 5H-6Z" fill="#ffdf9c"/>
+        </g>
+        <g transform="translate(42 53)" fill="#f7eaca" stroke="#3f493d" stroke-width="1">
+          <text x="0" y="-17" text-anchor="middle" font-size="15" font-family="Georgia" font-weight="bold" stroke="none">N</text>
+          <path d="M0 -12 -8 15 0 8 8 15Z"/>
+        </g>
+      </svg>
+      <div id="places" aria-label="Go to a landmark"></div>
+      <div class="scale">100 blocks</div>
+    </div>
+    <div class="desk">
+      <div class="tabs" aria-label="Choose a recorded route">
+        <button data-trace="river" aria-pressed="true">Braided Ford</button>
+        <button data-trace="city" aria-pressed="false">Sunken City</button>
+      </div>
+      <p id="party">50 raiders · Film route</p>
+      <div class="legend">
+        <span class="line">King’s march</span><span class="line alternate">Other route</span>
+        <label><input type="checkbox" id="shortcuts" checked> <span class="line trails">Raider paths</span></label>
+      </div>
+      <div class="transport">
+        <div class="clock"><label for="counter">March time</label><output id="readout" for="counter"></output></div>
+        <input type="range" min="0" max="675" value="231" step=".1" id="counter">
+        <div class="scrub">
+          <button id="prev" aria-label="Previous stop">←</button>
+          <button id="play">Play march</button>
+          <button id="next" aria-label="Next stop">→</button>
+        </div>
+      </div>
+      <div class="stage" aria-live="polite">
+        <small id="terrain"></small><h3 id="reach"></h3>
+        <p id="description"></p>
+      </div>
+      <dl id="telemetry">
+        <div><dt>Left seal</dt><dd id="left"></dd></div>
+        <div><dt>Right seal</dt><dd id="right"></dd></div>
+        <div><dt>Broken sections</dt><dd id="fallen"></dd></div>
+      </dl>
+      <button id="jump" type="button">Watch this moment in the film ↗</button>
+      <p class="help" id="context">Click a landmark or drag the slider to move the King.</p>
+    </div>
+  </div>
+  <p class="origin">The map combines a terrain survey with the footprints of the buildings. The crown tracks the King at 16× speed. The two parties played different builds, so the results cannot tell us which route is harder.</p>
+</section>
+<section id="art"><div class="row"><div><small>Concept art</small><h2>What the valley remembers</h2></div><p>Drag the divider to compare the original paintings. A missing arch can tell a late arrival where the King passed and which climb is gone.</p></div>
 <div class="frame"><img src="scar.png" alt="An open scar through the barrow, broken arches and a trail of footprints toward the citadel"><img src="valley.png" alt="The untouched valley with a forest, limestone aqueduct and distant citadel"><i></i></div>
 <div class="labels"><span>Before the march</span><span>After the march</span></div>
 <input id="split" aria-label="Amount of intact valley visible, from none to all" type="range" min="0" max="100" value="53">
-<p>Drag to compare the two concept paintings. The broken arch marks a boarding chance the raid has lost.</p>
-<div id="tour" aria-label="Route stops"></div><p id="stop" aria-live="polite"></p></section>
-<section id="art"><div class="row"><div><small>Concept art</small><h2>From the old road</h2></div><p>Keep the King’s knees visible from the approaches. Let the gold of a banner or a familiar ivy-covered edge draw the eye toward a jump. Open any painting at full size.</p></div>
+<div class="row more"><div><small>Visual studies</small><h3>From the old road</h3></div><p>Follow the gold and ivy to a climb. Look for the citadel between the trees. Select a painting to open it at full size.</p></div>
 <div class="choices"></div><figure class="plates"><a id="full" href="aqueduct.png" target="_blank"><img id="plate" src="aqueduct.png" alt="The aqueduct approach"></a><figcaption aria-live="polite"><h3 id="title"></h3><p id="copy"></p></figcaption></figure></section>
-<section id="design"><div class="row"><div><small>Encounter proposal</small><h2>Design folio</h2></div><button id="all">Expand all</button></div>
-<p>The current fight remains playable as before. The following chapters describe the proposed event, the reusable pieces for CGF and the questions to settle through play.</p><br>
-<details id="chapter1"><summary>The valley</summary><article><p>Build a dedicated, pregenerated event world on the hub server. Builders own a protected master. Each battle gets a disposable copy. Keep the fighting off SMP terrain. Start with a playable width of 500 blocks and length of 700 plus scenery. Test these dimensions at player height and at the King's actual walking speed before building the full valley. At 4.5 blocks per second an uninterrupted 700-block march would take just 156 seconds. The raid must be able to delay him.</p>
-<p>The King intends to reclaim his throne. His destination is legible from the first overlook. He may pursue a threatening group, change lanes, clear an obstruction or stop to fight. A winding old road gives players a prediction of where he will go next. Preserve room for flanking, retreat and interception. Avoid an invisible rail or a sequence of rooms with gates.</p>
+<section id="design"><div class="row"><div><small>Field notes &nbsp; / &nbsp; December 2026</small><h2>Design folio</h2></div><button id="all">Expand all</button></div>
+<p class="scope">This is a playable development build. The folio covers the current encounter and the goals guiding the next playtests. The last chapter separates measured results from open questions.</p>
+<details id="chapter1"><summary>The valley</summary><article><p>Each raid gets a fresh copy of the battlefield. The river cuts into one side of a wooded ridge. The walled city occupies the other. Behind the ridge, the road turns back on itself to climb to the citadel. It comes into view on the starting overlook, disappears behind the spur, then reappears on the last approach.</p>
+<p>The King wants his throne. Before the fork, raiders can hold a pair of marked approaches to influence his route. The city offers rooftops, narrow streets and destructible masonry. The ford gives up that height in exchange for slips, shallow water and a longer approach. Both meet at Kingsmeadow.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -65,14 +139,17 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 <td>Draw his hand to a rooftop, lure him past a cliff, or use a fallen monument as a ramp. A wall can open a street or block it.</td>
 </tr>
 <tr>
-<td>River Plains</td>
+<td>Braided Ford</td>
 <td>Braided shallows, reed beds, exposed gravel and cut banks</td>
 <td>Choose a dry crossing ahead of him or risk the shallows. A foot displaces water and leaves a churned bank.</td>
 </tr>
 <tr>
-<td>Citadel</td>
+<td>Oxbow and Shrine Cut</td>
+<td>A winding bank, an old watch stair and a stone ferry bearing a sun gong</td>
+<td>Stick with the exposed heel or climb to the ridge and try a running jump. When the walk breaks, take the road underneath.</td>
+</tr><tr><td>Citadel</td>
 <td>A fortified settlement built around his old throne, visible beyond the river</td>
-<td>Hold the last approach. Telegraph a final gate breach with time to interrupt it. A completed breach is the proposed loss condition.</td>
+<td>Hold the last approach. Telegraph a final gate breach with time to interrupt it. When his fist breaks through the gate, the defense fails.</td>
 </tr>
 </tbody>
 </table></div>
@@ -83,11 +160,11 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 <li><strong>March.</strong> Melee fighters meet his planted feet. Ranged players damage exposed pieces. Climbers race for vantage points. Other groups deal with guards, support and healing. Pressure can divert his attention. A long pursuit eventually gives way to his march. Successful interruption buys distance and time.</li>
 <li><strong>Wounded King.</strong> The first broken seal produces a real stumble. He may brace against a structure, shed armor and retaliate while protecting the sound leg. Chain attacks, then give the raid a clear recovery. Preserve a viable path to either remaining ankle.</li>
 <li><strong>Ascent.</strong> Both seals broken, he falls onto reachable support. Where he lands changes which routes survive. Read the arm, roots, ivy, shoulder and circlet. Brace through shakes, leave a swat or closing hand, move off a tilting ledge and use lower catches after a slip. Ground teams still have guards, rubble and opportunities to help.</li>
-<li><strong>Last King.</strong> Breach the crown plate. Investigate letting him rise and walk with climbers still attached, increasingly unstable and shedding pieces. Allow late climbers back aboard. Only the exposed rune can end the fight. A missed opening lets him resume the march. Decide by playtest when seals reform and how much crown progress persists.</li>
+<li><strong>Last King.</strong> The crown plate falls. He gets up with riders still aboard and makes a final run for the gate. The ankle seals return at reduced strength. Raiders on the ground can stop him again, but only a direct blow to the exposed crown rune can end the fight.</li>
 <li><strong>Fall.</strong> A final stagger toward the citadel, hands reaching for support, the crown fracturing, a last dangerous collapse, then quiet. Dust reveals the full trail. Players follow chipped fingers, ankle and shin to the chest opening and the tomb. Guarantee a safe exit and a way to claim even after a difficult landing.</li>
 </ol>
-<h3>What he does with space</h3>
-<p>Each action has a tell, a committed direction, physical contact, a recovery and a new position. The supporting foot stays fixed while the torso and head track independently. Do not spin after a player standing beside a foot. Move the NPC along the route and retain the final displacement. A return to idle must never undo the distance covered.</p>
+<h3>Movement and counterplay</h3>
+<p>The following table is the design target. It includes moves under consideration, such as using a column as a club. Each action has a tell, a committed direction, physical contact, a recovery and a new position. The supporting foot stays fixed while the torso and head track independently. Do not spin after a player standing beside a foot. Move the NPC along the route and retain the final displacement. A return to idle must never undo the distance covered.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -157,11 +234,11 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 <tbody>
 <tr>
 <td>Both intact</td>
-<td>Protect the core. Let riders dismantle exterior armor, break a rubble source or prepare handholds.</td>
+<td>Break a shoulder plate to suppress falling rubble on that side. The crown is sealed.</td>
 </tr>
 <tr>
 <td>One broken</td>
-<td>Open secondary runes. Let riders disable an attack, aid a stagger or create a route for allies.</td>
+<td>Break the second shoulder plate, brace for a shake or move up the back while allies attack the surviving ankle.</td>
 </tr>
 <tr>
 <td>Both broken</td>
@@ -175,7 +252,7 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 </table></div>
 <p>Make a solo climber useful without letting one jump skip an entire public encounter. Test split teams, late arrivals, missed climbs and an empty crown. Scale simultaneous hazards and independent targets alongside health. Size narrow objectives for the number who can actually reach them. Retain contribution for effective damage, defense, healing and meaningful objectives. Proxies can simulate a claim and never receive player rewards.</p>
 </article></details>
-<details id="chapter3"><summary>Motion contract</summary><article><p>Keep ordinary NPC roles, model animation sets and Blockbench clips as the authoring surface. Add optional terrain adaptation in CGF. Use the existing pose solver and world-space planting as a starting point.</p>
+<details id="chapter3"><summary>Motion contract</summary><article><p>Ordinary NPC roles choose the move. Blockbench clips supply the pose. ChunkGridFramework (CGF) adjusts that pose to the ground under the King, including the holes he just made. These are the checks for a convincing stride.</p>
 <ol>
 <li>Sample and blend authored poses. Keep route travel separate from local limb movement. Predict the next contact from speed, gait phase and the intended heading.</li>
 <li>Probe heel, outer edges, midsole and toes over the true footprint. Estimate slope, support coverage, overhang and obstacles along the swing. Separate solid support, loose crushable cells, water and protected objects. Never plant on a leaf canopy or a moving piece of rubble.</li>
@@ -224,11 +301,11 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 </table></div>
 <p>The actual foot shape, yaw, material and force determine the print. Cap excavation, protect bedrock and keep the next stride traversable. A tree bends and splits near its base, branches shed leaves, the trunk falls away from contact and may hit a neighbor. A fallen trunk can block a road, offer shelter or break under the next step. Warn before falling objects harm players.</p>
 <p>Author connected sections with support links, fragile details, hinges and fracture boundaries. On a tower, breaking a battlement removes only that section. Losing an upper chamber drops the roof. Losing the foundation can topple the tower. Resolve impact, settle useful rubble into world blocks and preserve accessibility. Test selective rigid bodies where the physical payoff justifies their cost.</p>
-<h3>Building the valley</h3><p>Use HyForge world generation v2 to shape the valley and its drainage, then let builders tune a fixed landscape. Reuse existing tree and vegetation prefabs. Build original spans, piers, burial terraces and gates where grips, structural supports or story beats require precise geometry. Use both the team’s prefab tools and HyForge to assemble and inspect those pieces. Test them from ground level before dressing the whole route.</p><h3>Simulation and reset</h3>
+<h3>Building the valley</h3><p>The valley uses HyForge world generation v2 for the river, terraces and spurs. The team can revise the landscape and the structures separately. Reuse existing tree and vegetation prefabs. Build original spans, piers, burial terraces and gates where grips, structural supports or story beats require precise geometry. Use both the team’s prefab tools and HyForge to assemble and inspect those pieces. Test them from ground level before dressing the whole route.</p><h3>Simulation and reset</h3>
 <p>The 0.8 test client tracks at most 32 nearby grids per viewer in existing measurements. Count the whole King and every other nearby grid first. Keep large moving sections temporary and budgeted, settle them promptly, use lightweight debris and particles for smaller pieces and simplify distant destruction. A missing grid slot must not make an invisible hazard. Explore grouping rigid parts that always move together. Benchmark 10, 25, 50 and 100 combatants with simultaneous effects, traversal and world edits. Track tick time, active hosts, client frame time, changed columns, warning accuracy and recovery after a failed run.</p>
 <p>The event owns disposable world creation, player transfer, safe arrivals, protected portals and evacuation. On success, timeout, breach, abandonment, manual stop or crash, close admissions, preserve earned claims, evacuate players, release actors and pooled effects, discard the used copy and verify a clean replacement against the master. Never recycle a damaged arena. Keep builders' revisions separate from the active battle.</p>
 </article></details>
-<details id="chapter5"><summary>Tools for builders</summary><article><p>Extend the rig gallery with a full-scale battlefield preview. Builders paint traversable lanes, optional routes, protected approaches and preferred destinations. Inspect grade, support, strike clearance, hand reach, body sweeps, predicted footprints and boarding opportunities. Mark breakable sections, support edges, grips, hinges, fracture lines, grab points, throwables, objectives and reset boundaries. Scrub animations, set yaw, walk the route and compare pristine and ruined views. Offer a route report with the coordinate, offending pose and fix for each unsupported step, unavoidable intersection or unintended crown shortcut.</p>
+<details id="chapter5"><summary>Tools for builders</summary><article><p>The rig gallery separates editable pieces from a full-size creature. Choose a pose or step through a clip to see how the parts meet. In the valley, inspect a route, preview the loss of a support and compare the fallen span with the intact one. A builder can change the next layout without disturbing an active fight.</p><p>The goal is to let a designer author a second, smaller creature through rig assets, roles and the gallery. The handoff still needs a fresh builder and designer to try it on their own.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -252,33 +329,23 @@ nav div,.choices button,#tour button,#all{font-size:1rem}small,b,.labels{font-si
 </tbody>
 </table></div>
 </article></details>
-<details id="chapter6"><summary>Proof before expanding the encounter</summary><article><p>The <a href="#film">isolated traversal demo</a> took the King 148.5 blocks in 33 seconds on the local 0.8.0 test server. It left 17 prints. Four firs and two gate sections settled into 1,467 block placements. The rig used 30 grids and the scenery peaked at two moving grids. Both legs reached their targets throughout the walk.</p>
-<p>These results cover a fixed route with a known height field and authored release positions. Compare the full soles against actual blocks after excavation. Test whether the same gait can react to irregular ground, and whether a moving hand or leg can release a structure at first contact. Check clearance against the fallen geometry with a player on the ground.</p>
-<p>Next test permanent travel, a committed turn, a brake and a wounded retreat. Verify collision and riding on the same poses. Greybox two routes through the aqueduct. Test interruptions and attacks, then moving climbers, reusable authoring controls and 100-player performance. Decide on march pacing, the cost of diversion, the breach condition and how much progress survives a missed climb using those results. Record time spent stationary, distance traveled, repeated ankle occupancy, avoidable hits, successful boarding routes and time to return from a fall.</p>
+<details id="chapter6"><summary>What the playtests show</summary><article>
+<h3>One successful defense</h3>
+<p>Watch the <a href="#film">50-raider ford run</a>. The first seal gives way at the Sun Ferry. The second breaks on Cliff Road. The party reaches the crown, rides the King as he rises and stops him with 47 blocks left on his route. By the end, 57 sections of scenery have broken loose.</p>
+<p>The raid took 44,952 damage. Allied healing restored 20,417 health, gear and Vitality restored another 20,521, and the group used 32 potions. All 50 survived. A close finish at the gate can still leave individual players feeling safe.</p>
+<h3>What we are testing next</h3>
+<ul>
+<li>Can a player leaving the ford get back to the exposed heel without spending half a minute chasing it?</li>
+<li>Can a first-time climber tell when a grip has caught, when to look up and when to let go?</li>
+<li>Do the King’s feet keep their momentum into a sweep? Do players see the wounded leg taking less weight?</li>
+<li>Does an organized group earn a better result than one that ignores warnings? Compare similar groups at 10, 25, 50, 75 and 100 players.</li>
+</ul>
+<p>Our starting goal is an 8 to 12 minute win and a 60 to 80 percent clear rate for mixed groups with appropriate gear. These are tuning goals. The runs here provide examples, and human playtests still have to settle the balance.</p>
+<h3>Where it started</h3>
+<video controls preload="none" playsinline poster="Still.jpg" src="March.mp4" aria-label="Original 33-second terrain test"></video>
+<p>The early prototype used a straight course with a known grade. In 33 seconds he covered 148.5 blocks, left 17 prints and toppled four firs and two gate sections. The full fight uses the terrain below his feet and contact with nearby structures.</p>
 </article></details>
 </section></main><footer><small>Runeteria &nbsp; / &nbsp; Barrow King</small><a href="#top">Return to the overlook</a></footer>
-<script>
-const get=s=>document.querySelector(s);
-get('#split').oninput=e=>get('.frame').style.setProperty('--cut',e.target.value+'%');
-function choices(parent,data,select){
- const buttons=data.map((row,i)=>{let b=document.createElement('button');b.textContent=row[0];b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',String(b===el)));select(row)};get(parent).appendChild(b);return b});buttons[0].click()
-}
-choices('#tour',[
-['01  High Barrows','Foreground, left','Rally at a low Oath Stone. Give the crooked pine a moment against the sky before its roots tear free. From the safe ridge, the raid sees the throne road for the first time.'],
-['02  Elderwood','The forest edge','Run ahead on the shelf or stay close to the ankles. A toppled fir can shelter a healer on one side and block the other group’s return. Keep a way around each trunk.'],
-['03  Old Aqueduct','The central span','Climb high for a timed jump or slip under the arches. Once a pier goes, the upper crossing disappears. The shoulder is a reward for arriving early. The crown remains sealed.'],
-['04  Sunken City','Ruins beyond the arches','Draw a hand to the temple roof. Let a fallen statue create a low ramp to the leg. A failed boarding attempt should drop a player near a second route.'],
-['05  River Plains','The bend below the citadel','Cross the shallows beside a moving foot or race to the bridge. Gravel bars frame the splash and give the raid a dry place to regroup.'],
-['06  Citadel','High on the right','Make the last gate visible from the burial hill. Signal a breach windup clearly enough for a final interruption. If the King reaches his throne, the proposed outcome is a lost defense.']
-],r=>{get('#stop').innerHTML='<strong>'+r[1]+'.</strong> '+r[2]});
-choices('.choices',[
-['Aqueduct','aqueduct','The closing gap','Time a jump onto the shoulder as it passes the arch. Let a climber remove armor or prepare grips before the ankle seals break. Leave a lower landing for players who miss.'],
-['Ford','river','At the waterline','A low arch and a dock put the foot in human scale. Spray should mark the actual footprint of danger. Keep the high bank readable through it and the citadel above it.'],
-['Aftermath','aftermath','A road of footprints','Hold the view after the last impact. A missing pier, shallow pools and broken trunks should still tell the story after all the particles have faded. Keep the path back to the tomb open.'],
-['Intact valley','valley','A sightline to the throne','Frame the city above the meandering water. Use the arches as a distance marker and the forest to reveal the King piece by piece. Test the full walk at player height before committing to the proposed dimensions.'],
-['Ruined valley','scar','A different way home','Break the span and the old temple while keeping the skyline intact. The next group enters a clean copy of the builders’ master world.']
-],r=>{get('#full').href=get('#plate').src=r[1]+'.png';get('#plate').alt=r[2]+'. '+r[3];get('#title').textContent=r[2];get('#copy').textContent=r[3]});
-const chapters=[...document.querySelectorAll('details')];
-function update(){get('#all').textContent=chapters.every(el=>el.open)?'Collapse all':'Expand all'}
-chapters.forEach(el=>el.ontoggle=update);get('#all').onclick=()=>{const state=chapters.some(el=>!el.open);chapters.forEach(el=>el.open=state);update()};
-</script></body></html>
+<script src="runs.js"></script>
+<script src="guide.js"></script>
+</body></html>
