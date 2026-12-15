@@ -285,7 +285,7 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
 .reel img{aspect-ratio:2;filter:saturate(.86)}
 .reel button:hover{color:var(--gold);background:none}
 .reel button:hover img{filter:brightness(1.14)}
-#retreat{stroke:#80d4ff;stroke-width:4;filter:drop-shadow(0 0 2px #132837)}
+#company-trail{stroke:#80d4ff;stroke-width:4;filter:drop-shadow(0 0 2px #132837)}
 .line.company:before{border-top:3px solid #80d4ff}
 #plot.outbound #pin {filter:drop-shadow(0 0 4px #80d4ff)}
 #plot.outbound #pin circle{stroke:#baedff;fill:#162b41}

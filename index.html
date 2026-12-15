@@ -9,6 +9,7 @@
 <meta property="og:description" content="You drove the royal army out of the valley. Then the King came over the ridge. Explore a six-act battle in a memory of civil war.">
 <meta property="og:image" content="https://alechilles.github.io/king-march/ridge.webp">
 <meta property="og:image:alt" content="The King’s stone likeness climbing over his own siege camp as soldiers flee.">
+<link rel="icon" href="crest.svg" type="image/svg+xml">
 <link rel="stylesheet" href="guide.css?v=blue1">
 </head>
 <body id="top"><nav><b><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23 2 6 12 15 20 3 28 15 38 6 35 23Z M6 28H34"/><path d="m20 12 3 4-3 4-3-4z" fill="currentColor"/></svg>Runeteria</b><div><a href="#story">Story</a><a href="#combat">Combat</a><a href="#design">Folio</a><a href="#film">Film</a><a href="#route">Map</a></div></nav>
@@ -372,8 +373,8 @@
 </section>
 <section id="route" aria-labelledby="route-title">
   <div class="row">
-    <div><small>Prototype telemetry &nbsp; / &nbsp; Route replay</small><h2 id="route-title">Two roads to the gate</h2></div>
-    <p>The gold banners lead into the city. Teal marks the ford. Compare two recorded marches, then follow the high paths to see where you could get ahead.</p>
+    <div><small>Three playtests &nbsp; / &nbsp; Route replay</small><h2 id="route-title">The valley, twice</h2></div>
+    <p>Follow the defenders from the citadel to the mountain pass in blue. When the King appears, the marker switches to his march in gold. Pick a moment to see it in the film.</p>
   </div>
   <div id="replay">
     <div id="atlas">
@@ -385,6 +386,7 @@
         <path id="other" fill="none"/>
         <path id="edge" fill="none"/>
         <path id="future" fill="none"/>
+        <path id="company-trail" fill="none"/>
         <path id="track" fill="none"/>
         <path id="finish" fill="none"/>
         <g id="pin">
@@ -401,16 +403,17 @@
     </div>
     <div class="desk">
       <div class="tabs" aria-label="Choose a recorded route">
-        <button data-trace="river" aria-pressed="true">Braided Ford</button>
-        <button data-trace="city" aria-pressed="false">Sunken City</button>
+        <button data-trace="memory" aria-pressed="true">The film</button>
+        <button data-trace="river" aria-pressed="false">Ford · 50</button>
+        <button data-trace="city" aria-pressed="false">City · 10</button>
       </div>
-      <p id="party">50 raiders · Film route</p>
+      <p id="party">25 raiders · The Blue Scarf</p>
       <div class="legend">
-        <span class="line">King’s march</span><span class="line alternate">Other route</span>
+        <span class="line">King’s march</span><span class="line alternate company" id="company-key">Defenders</span>
         <label><input type="checkbox" id="shortcuts" checked> <span class="line trails">Raider paths</span></label>
       </div>
       <div class="transport">
-        <div class="clock"><label for="counter">March time</label><output id="readout" for="counter"></output></div>
+        <div class="clock"><label for="counter">Elapsed time</label><output id="readout" for="counter"></output></div>
         <input type="range" min="0" max="675" value="231" step=".1" id="counter">
         <div class="scrub">
           <button id="prev" aria-label="Previous stop">←</button>
@@ -431,7 +434,7 @@
       <p class="help" id="context">Click a landmark or drag the slider to move the King.</p>
     </div>
   </div>
-  <p class="origin">These are the recorded marches on the original terrain survey. High Barrows marks the old start. The proposed siege and outward journey have no recording yet. The crown tracks the King at 16× speed. The two parties played different builds, so the results cannot tell us which route is harder.</p>
+  <p class="origin">The blue line follows the middle of the group, sampled every few seconds. The gold line follows the King. Both are drawn over the original terrain survey at 16× speed. Ford and City are earlier builds with different party sizes. Use them to compare routes, not difficulty.</p>
 </section>
 <section id="art"><div class="row"><div><small>Original landscape studies</small><h2>What the valley remembers</h2></div><p>Drag the divider to compare the early paintings. Look for the missing arch and the broken trees. The new plan replaces the burial hill in these studies with the occupied pass.</p></div>
 <div class="frame"><img loading="lazy" src="scar.png" alt="An open scar through the barrow, broken arches and a trail of footprints toward the citadel"><img loading="lazy" src="valley.png" alt="The untouched valley with a forest, limestone aqueduct and distant citadel"><i></i></div>
