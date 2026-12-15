@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://alechilles.github.io/king-march/ridge.webp">
 <meta property="og:image:alt" content="The King’s stone likeness climbing over his own siege camp as soldiers flee.">
 <link rel="icon" href="crest.svg" type="image/svg+xml">
-<link rel="stylesheet" href="guide.css?v=campaign1">
+<link rel="stylesheet" href="guide.css?v=scarf2">
 </head>
 <body id="top"><nav><b><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23 2 6 12 15 20 3 28 15 38 6 35 23Z M6 28H34"/><path d="m20 12 3 4-3 4-3-4z" fill="currentColor"/></svg>Runeteria</b><div><a href="#campaign">Campaign</a><a href="#combat">Combat</a><a href="#design">Folio</a><a href="#film">Film</a><a href="#route">Map</a></div></nav>
 <header><div><small>World event in development &nbsp; / &nbsp; <span>10–100 players</span></small>
@@ -94,7 +94,29 @@
       </figcaption>
     </figure>
     <figure id="rout" class="act">
-      <a href="valley.png" target="_blank" rel="noopener" aria-label="Open the full painting for The Rout"><img src="valley.png" width="1672" height="941" loading="lazy" alt="An early study looking back across the river valley, from the wooded heights past the aqueduct to the distant citadel."></a>
+      <a class="crossings" href="#commanders" aria-label="Follow the retreat through Elderwood">
+        <svg viewBox="0 10 480 270" role="img" aria-labelledby="retreat-title retreat-desc">
+          <title id="retreat-title">The pursuit through Elderwood</title>
+          <desc id="retreat-desc">The defenders leave the aqueduct, follow the forest road around the wooded spur and reach the royal camp in the northern pass.</desc>
+          <image href="relief.webp" width="640" height="640"/>
+          <rect x="0" y="10" width="480" height="270" fill="#081a17" opacity=".26"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs><path id="pursuit" d="M211 262 Q224 206 236 190 T270 147 Q302 112 302 100 L304 68"/></defs>
+            <use href="#pursuit" stroke="#081915" stroke-width="7" opacity=".76"/>
+            <use href="#pursuit" stroke="#ffe0a2" stroke-width="3.5" stroke-dasharray="4 7"/>
+          </g>
+          <g fill="#ffe1a1" stroke="#1c302a" stroke-width="3">
+            <circle cx="211" cy="262" r="6"/><circle cx="245" cy="176" r="6"/><circle cx="304" cy="68" r="6"/>
+          </g>
+          <g fill="#0b211df2" stroke="#d5be89" stroke-width=".8">
+            <rect x="86" y="240" width="110" height="28"/><rect x="258" y="162" width="120" height="28"/>
+            <rect x="169" y="54" width="122" height="28"/>
+          </g>
+          <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-size="17" font-weight="bold">
+            <text x="141" y="260">Aqueduct</text><text x="318" y="182">Elderwood</text><text x="230" y="74">Royal pass</text>
+          </g>
+        </svg>
+      </a>
       <figcaption>
         <small>05 &nbsp; / &nbsp; Elderwood · Mountain pass</small><h3>The last banner</h3>
         <p>Behind you, the citadel is a speck on the skyline. Ahead, red standards disappear into the firs. Break the last organized resistance at the camp.</p>
@@ -129,51 +151,6 @@
     <p class="memory-note"><strong>History remembers a Pyrrhic victory.</strong> The citadel held, but much of the valley was destroyed. Inside the memory you can save more than the defenders did, pay the same terrible price or lose the citadel. The present stays unchanged.</p>
     <a href="fall.webp" target="_blank" rel="noopener" aria-label="Open the full painting of the aftermath"><img src="fall.webp" width="1672" height="941" loading="lazy" alt="The golem lies by the water with its core dark. The mill is wrecked and the citadel still stands."></a>
   </aside>
-</section>
-<section id="film" aria-labelledby="film-title">
-  <div class="row">
-    <div><small>Prototype film &nbsp; / &nbsp; 14 min 37 sec</small><h2 id="film-title">The Blue Scarf</h2></div>
-    <p>Captain Mara is counting the soldiers on the far side of the river. Then she recognizes one of them.</p>
-  </div>
-  <div class="cinema">
-    <div class="screen">
-      <video id="memory-film" preload="none" playsinline poster="poster.webp" aria-label="The Blue Scarf, a complete defense of the valley with game sound and English captions" aria-describedby="memory-note"></video>
-      <button id="premiere" hidden aria-label="Play The Blue Scarf"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12 5 22Z"/></svg>Play film</span></button>
-    </div>
-    <div class="film-tools">
-      <label for="scene-index">Chapters</label>
-      <select id="scene-index" disabled>
-        <option value="0">00:00 · The citadel</option>
-        <option value="42.73">00:43 · The scout</option>
-        <option value="82">01:22 · Thirty-seven</option>
-        <option value="157.1">02:37 · Who do we kneel to?</option>
-        <option value="181.57">03:02 · The counterattack</option>
-        <option value="267.43">04:27 · The mill quarter</option>
-        <option value="314.27">05:14 · Through town</option>
-        <option value="375.8">06:16 · The aqueduct</option>
-        <option value="465.77">07:46 · The royal retreat</option>
-        <option value="475.02">07:55 · The blue scarf</option>
-        <option value="500.87">08:21 · The first step</option>
-        <option value="586.44">09:46 · The high crossing</option>
-        <option value="647.8">10:48 · Through the city</option>
-        <option value="742.1">12:22 · On his knees</option>
-        <option value="785.94">13:06 · The crown</option>
-        <option value="846.6">14:07 · The bell</option>
-      </select>
-      <a href="#route" id="to-map">Follow on the map ↓</a>
-    </div>
-  </div>
-  <p id="stream-message" role="status" hidden>The stream could not load. <a href="https://github.com/Alechilles/king-march/releases/download/blue-scarf/Kings-March-The-Blue-Scarf.mp4">Open the full film instead ↗</a></p>
-  <div class="caption film-caption">
-    <p id="memory-note">This earlier build has a short siege and rescue. Two cameras follow one continuous fight with 25 simulated raiders. Six have rescue duty. Traversal is assisted. Captain Mara is voiced, with the rest of the cast in subtitles. We balanced the mix and restored one victory call from an in-game rehearsal. <a href="#chapter6">See the playtest timings.</a></p>
-    <div class="film-links"><a href="https://github.com/Alechilles/king-march/releases/download/blue-scarf/Kings-March-The-Blue-Scarf.mp4">Full quality <span>MP4 · 1.89 GB</span></a><a href="Kings-March-The-Blue-Scarf.vtt" download>Timed transcript <span>VTT · English</span></a></div>
-  </div>
-  <div class="reel" aria-label="Scenes from the playtest">
-    <button data-film="62.1"><img loading="lazy" width="672" height="336" src="company.webp" alt="A royal mage wearing a blue scarf beside the royal standard"><span><time>01:02</time>Second company</span></button>
-    <button data-film="475.02"><img loading="lazy" width="672" height="336" src="shield.webp" alt="The wounded take cover under a blue shield"><span><time>07:55</time>The rescue</span></button>
-    <button data-film="507.2"><img loading="lazy" width="672" height="336" src="army.webp" alt="The King strides out of the pass"><span><time>08:27</time>Take the high ground</span></button>
-    <button data-film="846.6"><img loading="lazy" width="672" height="336" src="scarf.webp" alt="Mara and a young mage beside fallen stone"><span><time>14:07</time>After the bell</span></button>
-  </div>
 </section>
 <section id="combat" aria-labelledby="fight-title">
   <div class="row"><div><small>Combat &nbsp; / &nbsp; In the current build</small><h2 id="fight-title">Where would you strike?</h2></div>
@@ -525,7 +502,7 @@
 </article></details>
 <details id="chapter6"><summary>What the playtests established</summary><article>
 <h3>Why the film moves so quickly</h3>
-<p><a href="#film">The Blue Scarf</a> follows 25 simulated raiders in the earlier build. Two cameras switch viewpoints on the same continuous clock. The short siege and the rush to save the wounded happened in play.</p>
+<p><a href="#film">The Blue Scarf</a> follows 25 simulated raiders in the recorded prototype. Two cameras switch viewpoints on the same continuous clock. The short siege and the rush to save the wounded happened in play.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Recorded prototype timings and campaign goals"><table>
 <thead><tr><th scope="col">Film time</th><th scope="col">In the prototype</th><th scope="col">In the campaign plan</th></tr></thead>
 <tbody>
@@ -543,9 +520,6 @@
 <p>The camera on the hill makes the shield look safe. From inside it, you have to decide when to stop helping. In a first-person test, a defender ran clear while another stayed to reinforce the barrier. It still had 49% of its strength when the King stepped on it. The defender who stayed died. The one soldier who had escaped survived.</p>
 <p>In another defense, six of seven soldiers escaped before the shield broke. The company still won. Tern brought the torn scarf back to Mara. We also tested the opposite outcome by shortening the battle. The brother survived and Mara ordered an evacuation at the citadel.</p>
 <p>Getting onto the King and getting to do something there are separate problems. Across three wins with 25 simulated raiders, eight jumps from high ground became rides lasting at least two seconds. None earned credit for reaching the assigned target and landing a hit on that ride. We want the first leap to put a player within striking distance of something that matters.</p>
-<h3>An earlier defense</h3>
-<p>Watch the <a href="#ford-film">50-raider ford run</a>. The first seal gives way at the Sun Ferry. The second breaks on Cliff Road. The party reaches the crown, rides the King as he rises and stops him with 47 blocks left on his route. By the end, 57 sections of scenery have broken loose.</p>
-<p>The raid took 44,952 damage. Allied healing restored 20,417 health, gear and Vitality restored another 20,521, and the group used 32 potions. All 50 survived. A close finish at the gate can still leave individual players feeling safe.</p>
 <h3>What we are testing next</h3>
 <ul>
 <li>Can you see what won the charge from either wall? Can the garrison lose the gate, recover in the courtyard and still break out?</li>
@@ -559,50 +533,65 @@
 </ul>
 <p>Compare groups at 10, 25, 50, 75 and 100 players. Try organized squads and people going in without a briefing. We want to test a <strong>10–14 minute march</strong> within a <strong>40–50 minute campaign</strong>, with a possible 60–80% clear rate for mixed groups with appropriate gear. The filmed run went much faster. Give players more decisions under pressure before adding health.</p>
 <p>Keep assisted simulations separate from native movement checks. Human playtests still have to establish difficulty, enjoyment and control feel. Keep working on the performances, the valley, animation, destruction, performance under load, reset reliability and the tools for builders.</p>
-<h3>Where it started</h3>
-<video controls preload="none" playsinline poster="Still.jpg" src="March.mp4" aria-label="Original 33-second terrain test"></video>
-<p>The early prototype used a straight course with a known grade. In 33 seconds he covered 148.5 blocks, left 17 prints and toppled four firs and two gate sections. The later prototype uses the terrain below his feet and contact with nearby structures.</p>
 </article></details>
 </section>
-<section id="ford-film" aria-labelledby="watch">
+<section id="film" aria-labelledby="film-title">
   <div class="row">
-    <div><small>Prototype footage &nbsp; / &nbsp; 11m 16s</small><h2 id="watch">The Braided Ford</h2></div>
-    <p>Fifty simulated raiders draw the King into the river. This earlier build opens on a sleeping hill and ends at a tomb. Watch <a href="#film">The Blue Scarf</a> for the prototype siege, the new reveal and the return through town.</p>
+    <div><small>Prototype film &nbsp; / &nbsp; 14 min 37 sec</small><h2 id="film-title">The Blue Scarf</h2></div>
+    <p>Captain Mara is counting the soldiers on the far side of the river. Then she recognizes one of them.</p>
   </div>
   <div class="cinema">
-    <video id="raid" controls playsinline preload="none" poster="ford.jpg" src="ford.mp4" aria-label="One continuous 50-raider playtest with game audio" aria-describedby="film-note"></video>
-    <div id="scenes" aria-label="Jump to a scene">
-      <button data-sec="0"><span>00:00</span>Awakening</button>
-      <button data-sec="125"><span>02:05</span>Aqueduct</button>
-      <button data-sec="214"><span>03:34</span>The ford</button>
-      <button data-sec="435"><span>07:15</span>Sun Ferry</button>
-      <button data-sec="541"><span>09:01</span>The climb</button>
-      <button data-sec="611"><span>10:11</span>The crown</button>
+    <div class="screen">
+      <video id="memory-film" preload="none" playsinline poster="poster.webp" aria-label="The Blue Scarf, a complete defense of the valley with game sound and English captions" aria-describedby="memory-note"></video>
+      <button id="premiere" hidden aria-label="Play The Blue Scarf"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12 5 22Z"/></svg>Play film</span></button>
+    </div>
+    <div class="film-tools">
+      <label for="scene-index">Chapters</label>
+      <select id="scene-index" disabled>
+        <option value="0">00:00 · The citadel</option>
+        <option value="42.73">00:43 · The scout</option>
+        <option value="62.1">01:02 · Second company</option>
+        <option value="82">01:22 · Thirty-seven</option>
+        <option value="157.1">02:37 · Who do we kneel to?</option>
+        <option value="181.57">03:02 · The counterattack</option>
+        <option value="267.43">04:27 · The mill quarter</option>
+        <option value="314.27">05:14 · Through town</option>
+        <option value="375.8">06:16 · The aqueduct</option>
+        <option value="465.77">07:46 · The royal retreat</option>
+        <option value="475.02">07:55 · The blue scarf</option>
+        <option value="500.87">08:21 · The first step</option>
+        <option value="507.2">08:27 · Take the high ground</option>
+        <option value="586.44">09:46 · The high crossing</option>
+        <option value="647.8">10:48 · Through the city</option>
+        <option value="742.1">12:22 · On his knees</option>
+        <option value="785.94">13:06 · The crown</option>
+        <option value="846.6">14:07 · The bell</option>
+      </select>
+      <a href="#route" id="to-map">Follow on the map ↓</a>
     </div>
   </div>
+  <p id="stream-message" role="status" hidden>The stream could not load. <a href="https://github.com/Alechilles/king-march/releases/download/blue-scarf/Kings-March-The-Blue-Scarf.mp4">Open the full film instead ↗</a></p>
   <div class="caption film-caption">
-    <p id="film-note">One uncut local playtest with in-game audio and changing cameras. When the second seal breaks, the King has only 74 blocks left to the gate.</p>
-    <a href="https://github.com/Alechilles/king-march/releases/download/braided-ford/The.King.s.March.-.50.Raiders.mp4" id="original">Download full quality <span>MP4 · 1.85 GB</span></a>
+    <p id="memory-note">Two cameras follow 25 simulated raiders in one continuous playtest. The siege and rescue are shorter here than in the campaign plan. Six raiders have rescue duty and traversal is assisted. Captain Mara is voiced, with the rest of the cast in subtitles. We balanced the mix and restored one victory call from an in-game rehearsal. <a href="#chapter6">See the playtest timings.</a></p>
+    <div class="film-links"><a href="https://github.com/Alechilles/king-march/releases/download/blue-scarf/Kings-March-The-Blue-Scarf.mp4">Full quality <span>MP4 · 1.89 GB</span></a><a href="Kings-March-The-Blue-Scarf.vtt" download>Timed transcript <span>VTT · English</span></a></div>
   </div>
 </section>
 <section id="route" aria-labelledby="route-title">
   <div class="row">
-    <div><small>Prototype runs &nbsp; / &nbsp; Route replay</small><h2 id="route-title">The valley, twice</h2></div>
+    <div><small>The Blue Scarf &nbsp; / &nbsp; Route replay</small><h2 id="route-title">The valley, twice</h2></div>
     <p>Follow the defenders from the citadel to the mountain pass in blue. When the King appears, the marker switches to his march in gold. Pick a moment to see it in the film.</p>
   </div>
   <div id="replay">
     <div id="atlas">
-      <img loading="lazy" width="1920" height="1920" src="relief.webp" alt="Terrain survey. The King starts in the north, passes under the aqueduct and takes either the river in the west or the city in the middle. The routes join in the south and turn north towards the citadel.">
+      <img loading="lazy" width="1920" height="1920" src="relief.webp" alt="The defenders travel from the eastern citadel through the city and up to the pass. The King comes back south through the aqueduct and falls in the city.">
       <svg viewBox="0 0 640 640" id="plot" aria-hidden="true">
         <g id="sides" stroke-linejoin="round" fill="none">
           <path d="M259 93 L240 109 218 129 201 154 191 171 185 192 185 218 185 260 195 260 M338 109 L325 137 316 160 299 184 282 203 279 209 273 233 260 232 254 223 254 260 244 260 M258 547 L279 544 309 537 326 539 350 547 365 530 408 511 420 491 452 491 M440 576 L448 576 475 576 475 560 480 560 478 550 460 546"/>
         </g>
-        <path id="other" fill="none"/>
         <path id="edge" fill="none"/>
         <path id="future" fill="none"/>
         <path id="company-trail" fill="none"/>
         <path id="track" fill="none"/>
-        <path id="finish" fill="none"/>
         <g id="pin">
           <circle r="14" fill="#401a16" stroke="#ffe39d" stroke-width="2.5"/>
           <path d="M-8 -5 -3 -1 0 -8 3 -1 8 -5 6 5H-6Z" fill="#ffdf9c"/>
@@ -616,19 +605,13 @@
       <div class="scale">100 blocks</div>
     </div>
     <div class="desk">
-      <div class="tabs" aria-label="Choose a recorded route">
-        <button data-trace="memory" aria-pressed="true">The film</button>
-        <button data-trace="river" aria-pressed="false">Ford · 50</button>
-        <button data-trace="city" aria-pressed="false">City · 10</button>
-      </div>
-      <p id="party">25 raiders · The Blue Scarf</p>
       <div class="legend">
-        <span class="line">King’s march</span><span class="line alternate company" id="company-key">Defenders</span>
+        <span class="line company">Defenders</span><span class="line">King’s march</span>
         <label><input type="checkbox" id="shortcuts" checked> <span class="line trails">Raider paths</span></label>
       </div>
       <div class="transport">
         <div class="clock"><label for="counter">Elapsed time</label><output id="readout" for="counter"></output></div>
-        <input type="range" min="0" max="675" value="231" step=".1" id="counter">
+        <input type="range" min="0" max="876.6" value="586.4" step=".1" id="counter">
         <div class="scrub">
           <button id="prev" aria-label="Previous stop">←</button>
           <button id="play">Play march</button>
@@ -644,20 +627,14 @@
         <div><dt>Right seal</dt><dd id="right"></dd></div>
         <div><dt>Broken sections</dt><dd id="fallen"></dd></div>
       </dl>
-      <button id="jump" type="button">Watch this moment in the film ↗</button>
-      <p class="help" id="context">Click a landmark or drag the slider to move the King.</p>
+      <button id="jump" type="button">Watch in The Blue Scarf ↗</button>
+      <p class="help" id="context">Choose a landmark or drag the slider to find a moment in the film.</p>
     </div>
   </div>
-  <p class="origin">The blue line follows the middle of the group, sampled every few seconds. The gold line follows the King. Both are drawn over the original terrain survey at 16× speed. Ford and City are earlier builds with different party sizes. Use them to compare routes, not difficulty.</p>
+  <p class="origin">The replay runs at 16× speed. The blue line follows the middle of the 25-person company, sampled every few seconds. The gold line follows the King after the reveal.</p>
 </section>
-<section id="art"><div class="row"><div><small>Original landscape studies</small><h2>What the valley remembers</h2></div><p>Drag the divider to compare the early paintings. Look for the missing arch and the broken trees. The new plan replaces the burial hill in these studies with the occupied pass.</p></div>
-<div class="frame"><img loading="lazy" src="scar.png" alt="An open scar through the barrow, broken arches and a trail of footprints toward the citadel"><img loading="lazy" src="valley.png" alt="The untouched valley with a forest, limestone aqueduct and distant citadel"><i></i></div>
-<div class="labels"><span>Before the march</span><span>After the march</span></div>
-<input id="split" aria-label="Amount of intact valley visible, from none to all" type="range" min="0" max="100" value="53">
-<div class="row more"><div><small>Visual studies</small><h3>From the old road</h3></div><p>The ridge now hides a siege camp. The town will have working mills and occupied streets. Compare the new story paintings with the original studies below.</p></div>
-<div class="choices"></div><figure class="plates"><a id="full" href="aqueduct.png" target="_blank"><img loading="lazy" id="plate" src="aqueduct.png" alt="The aqueduct approach"></a><figcaption aria-live="polite"><h3 id="title"></h3><p id="copy"></p></figcaption></figure></section>
 </main><footer><small>Runeteria &nbsp; / &nbsp; The King’s March</small><a href="#top">Back to top ↑</a></footer>
 <script src="vendor/hls.light.min.js"></script>
-<script src="runs.js?v=blue1"></script>
-<script src="guide.js?v=campaign1"></script>
+<script src="runs.js?v=scarf2"></script>
+<script src="guide.js?v=scarf2"></script>
 </body></html>
