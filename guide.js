@@ -87,6 +87,13 @@ function openChapter() {
     if (section?.tagName !== 'DETAILS') return
     section.open = true
   }
+  // A fresh visit can scroll to the inner fragment again after images load.
+  // Keep the selectors in view when the browser makes that second jump.
+  const panel = document.getElementById(hash.slice(1))
+  if (panel !== section) {
+    const offset = panel.getBoundingClientRect().top - section.getBoundingClientRect().top
+    panel.style.scrollMarginTop = (offset + 16) + 'px'
+  }
   section.scrollIntoView({behavior:'instant',block:'start'})
 }
 window.addEventListener('hashchange', openChapter)
