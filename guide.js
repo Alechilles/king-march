@@ -7,14 +7,90 @@ function choices(parent,data,select){
 choices('.choices',[
 ['Aqueduct','aqueduct','The closing gap','Time a jump onto the shoulder as it passes the arch. Let a climber remove armor or prepare grips before the ankle seals break. Leave a lower landing for players who miss.'],
 ['Ford','river','At the waterline','A low arch and a dock put the foot in human scale. Spray should mark the actual footprint of danger. Keep the high bank readable through it and the citadel above it.'],
-['Aftermath','aftermath','A road of footprints','Hold the view after the last impact. A missing pier, shallow pools and broken trunks should still tell the story after all the particles have faded. Keep the path back to the tomb open.'],
-['Intact valley','valley','A sightline to the throne','Frame the city above the meandering water. Use the arches as a distance marker and the forest to reveal the King piece by piece. In the playable valley, a wooded spur hides the citadel until the road turns north.'],
+['Aftermath','aftermath','A road of footprints','Hold the view after the last impact. A missing pier, shallow pools and broken trunks should still tell the story after all the particles have faded. If the citadel held, let a bell carry over the valley and listen for any mills still turning.'],
+['Intact valley','valley','The view back to the gate','Frame the city above the meandering water. Use the arches as a distance marker and the forest to reveal the King piece by piece. In the playable valley, a wooded spur hides the citadel until the road turns north.'],
 ['Ruined valley','scar','A different way home','Break the span and the old temple while keeping the skyline intact. The next group enters a clean copy of the builders’ master world.']
 ],r=>{get('#full').href=get('#plate').src=r[1]+'.png';get('#plate').alt=r[2]+'. '+r[3];get('#title').textContent=r[2];get('#copy').textContent=r[3]});
 const chapters=[...document.querySelectorAll('details')];
 function update(){get('#all').textContent=chapters.every(el=>el.open)?'Collapse all':'Expand all'}
 chapters.forEach(el=>el.ontoggle=update);get('#all').onclick=()=>{const state=chapters.some(el=>!el.open);chapters.forEach(el=>el.open=state);update()};
 
+
+// The links work as a linear document without scripts. With scripts, show one
+// choice at a time and retain a link to the current painting or mechanism.
+function selector(links, onChange) {
+  const controls = [...document.querySelectorAll(links)]
+  const panes = controls.map(link => document.getElementById(link.hash.slice(1)))
+  function show(index, remember = true) {
+    if (index < 0 || index >= panes.length) return
+    panes.forEach((panel, i) => {
+      panel.hidden = index !== i
+      if (i === index) controls[i].setAttribute('aria-current', 'true')
+      else controls[i].removeAttribute('aria-current')
+    })
+    onChange(index, panes[index], controls.length)
+    if (remember) {
+      try { history.replaceState(null, '', controls[index].hash) }
+      catch { /* File viewers can disallow updating the address. */ }
+    }
+  }
+  controls.forEach((link,i) => link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    show(i)
+  })
+  show(0, false)
+  return (hash, remember = false) => {
+    const index = controls.findIndex(link => link.hash === hash)
+    if (index === -1) return false
+    show(index, remember)
+    return true
+  }
+}
+
+const selectAct = selector('.sequence a', (index, el, total) => {
+  get('#earlier').disabled = index === 0
+  get('#later').disabled = index === total-1
+  get('#act-count').textContent = (index+1) + ' / ' + total
+  get('#earlier').onclick = () => selectAct('#' + el.previousElementSibling.id, true)
+  get('#later').onclick = () => selectAct('#' + el.nextElementSibling.id, true)
+})
+get('.pager div').hidden = false
+
+const markers = [...document.querySelectorAll('.markers button')]
+const rigImages = [...document.querySelectorAll('.drawing img')]
+let previousFront = '#ankles'
+const selectPart = selector('.target-list a', (i, panel) => {
+  const view = markers[i].dataset.view
+  const facing = view === 'front'
+  if (facing) previousFront = '#' + panel.id
+  rigImages[0].hidden = !facing
+  rigImages[1].hidden = facing
+  markers.forEach((point,index) => {
+    point.hidden = point.dataset.view !== view
+    point.setAttribute('aria-pressed', i === index)
+  })
+  get('#rotate').textContent = facing ? 'View back ↻' : 'View front ↻'
+  get('#rotate').onclick = () => selectPart(facing ? '#backplate' : previousFront, true)
+})
+markers.forEach(point => point.onclick = () => selectPart('#' + point.dataset.place, true))
+get('.markers').hidden = get('#rotate').hidden = false
+
+function openChapter() {
+  const hash = location.hash
+  if (!hash) return
+  let section
+  if (selectAct(hash)) section = get('.sequence')
+  else if (selectPart(hash)) section = get('.anatomy')
+  else {
+    section = document.getElementById(hash.slice(1))
+    if (section?.tagName !== 'DETAILS') return
+    section.open = true
+  }
+  section.scrollIntoView({behavior:'instant',block:'start'})
+}
+window.addEventListener('hashchange', openChapter)
+openChapter()
 
 const film = get('#raid')
 const scenes = [...document.querySelectorAll('#scenes button')]
@@ -45,7 +121,7 @@ const places = [
 ]
 const chaptersByRoute = {
   river:[
-    [0,0,'The hill stirs','Watch the tree on his shoulder. As the King pushes himself upright, the forest floor peels away and the raid scatters.'],
+    [0,0,'The original awakening','Watch the tree on his shoulder. As the King pushes himself upright, the forest floor peels away and the raid scatters.'],
     [64,1,'Among the firs','The trees put his size in perspective. Stay with a heel for the next opening or cut through the woods to get ahead.'],
     [125,2,'Above the road','The aqueduct crosses his path at shoulder height. Reach the span before he does and you can try to board him.'],
     [168,3,'West at the fork','The ridge divides the raid. On this run the King turns towards the teal banners and leaves the city standing.'],
@@ -57,10 +133,10 @@ const chaptersByRoute = {
     [541,7,'The last seal breaks','The second seal breaks. With 74 blocks left to the gate, the King goes down on one knee. Take the arm and hold on through the shake.'],
     [611,7,'Inside the crown','The climbers have to break through the last layer of stone. The exposed rune is the only place to land the killing blow.'],
     [632.2,7,'Back on his feet','Both seals reform at a quarter strength. The crown is open and he is walking again. The climbers have to finish the fight on the move.'],
-    [643,7,'The King falls','The killing blow comes 47 blocks short of the gate. His last movement is a hazard in its own right. Watch for the tomb in his chest.']
+    [643,7,'The King falls','The killing blow comes 47 blocks short of the gate. His last movement is a hazard in its own right. The chest opening at the end belongs to this earlier build.']
   ],
   city:[
-    [0,0,'A smaller company','Ten raiders wake the same King. This time the road takes them through the city, with both seals still intact.'],
+    [0,0,'A smaller company','Ten raiders start at the old burial hill. This time the road takes them through the city, with both seals still intact.'],
     [61,1,'Through the trees','The King cuts a path between the firs. A small party has to choose how many fighters it can spare to run ahead.'],
     [109,2,'The first crossing','Look at how many sections have already come loose. Once he passes the arches, the raid has to find its next way up.'],
     [137,4,'East at the fork','The gold route turns away from the water, following the old road between the ridge and the city wall.'],
@@ -68,7 +144,7 @@ const chaptersByRoute = {
     [279,4,'Beyond the walls','The party has lost time in the streets. The two seals still hold as the road swings east towards the ferry.'],
     [339,5,'The bend','The river route comes back into view. The spread of the city is behind them and the road is narrowing again.'],
     [381,6,'The ferry landing','The citadel is in sight again. The party can cut across the bend to meet him before the last climb.'],
-    [428,6,'The uphill fight','With both ankles still protected, the raiders have to spend the last stretch of road breaking the seals.'],
+    [428,6,'The uphill fight','With both seals still intact, the raiders have to spend the last stretch of road breaking the seals.'],
     [481,7,'The last defense','The King is nearly at the gate. The party has one last chance to bring him to his knees.'],
     [566.7,7,'The gate falls','The right seal survives with 11% health and the left with 18%. The King breaks through and the ten raiders lose the defense.']
   ]
