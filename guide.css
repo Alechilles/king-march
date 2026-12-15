@@ -207,6 +207,18 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
 #design th[scope=row]{width:21%;font-weight:500}
 #design .scroll table{min-width:630px}
 #design .scroll tbody tr:hover{background:#112420}
+.column-label{display:none}
+@media(max-width:740px){
+ #design .scroll table{min-width:0}
+ .scroll .stackable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .stackable,.stackable tbody,.stackable tr,.stackable td,.stackable th{display:block}
+ .stackable tr{padding:18px 0 21px;border-block-end:1px solid var(--line)}
+ .stackable tr:first-child{border-block-start:1px solid var(--line)}
+ .stackable tbody :is(th,td){padding:0;border:0}
+ #design .stackable tr>:first-child{width:auto;font:23px/1.25 var(--h)}
+ .column-label{display:block;margin:14px 0 3px;color:var(--jade);font-size:14px;font-weight:600}
+ #fronts .scroll :is(th,td){padding:12px 2px;text-align:center;font-size:clamp(13px,3.7vw,16px)}
+}
 @media(max-width:1100px){
  .act{grid-template-columns:1.55fr minmax(320px,1fr)}
  .act figcaption{padding:22px}.act h3{margin:8px 0 12px}

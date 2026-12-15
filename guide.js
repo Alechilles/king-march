@@ -11,6 +11,22 @@ choices('.choices',[
 ['Intact valley','valley','The view back to the gate','Frame the city above the meandering water. Use the arches as a distance marker and the forest to reveal the King piece by piece. In the playable valley, a wooded spur hides the citadel until the road turns north.'],
 ['Ruined valley','scar','A different way home','Break the span and the old temple while keeping the skyline intact. The next group enters a clean copy of the builders’ master world.']
 ],r=>{get('#full').href=get('#plate').src=r[1]+'.png';get('#plate').alt=r[2]+'. '+r[3];get('#title').textContent=r[2];get('#copy').textContent=r[3]});
+// Keep each objective with its consequence when a phone stacks the cells.
+document.querySelectorAll('#design table').forEach(table => {
+  const headings = table.tHead.rows[0].cells
+  if (headings.length > 3) return
+  for (const row of table.tBodies[0].rows) {
+    for (let i = 1; i < row.cells.length; i++) {
+      const label = document.createElement('span')
+      label.className = 'column-label'
+      label.setAttribute('aria-hidden', 'true')
+      label.textContent = headings[i].textContent
+      row.cells[i].prepend(label)
+    }
+  }
+  table.classList.add('stackable')
+})
+
 const chapters=[...document.querySelectorAll('details')];
 function update(){get('#all').textContent=chapters.every(el=>el.open)?'Collapse all':'Expand all'}
 chapters.forEach(el=>el.ontoggle=update);get('#all').onclick=()=>{const state=chapters.some(el=>!el.open);chapters.forEach(el=>el.open=state);update()};
@@ -203,7 +219,7 @@ const chaptersByRoute = {
     [418.5,1,'Through the firs','The weir crew is clear. Now there is only a wooded spur between the company and the siege camp.'],
     [450.6,0,'The last pursuit','The retreating soldiers lead the company into the pass. The citadel lies behind them, nearly a thousand blocks away by road.'],
     [465.8,0,'Let them run','Tern thinks it is over. The soldiers turn and run. One mage comes back for the wounded.'],
-    [475,0,'Hold the shield','Six raiders have volunteered to help. Watch the shield strength and the count of soldiers who have made it off the road.'],
+    [475,0,'Hold the shield','Six raiders have rescue duty. Watch the shield strength and the count of soldiers who have made it off the road.'],
     [484.6,0,'Above the valley','The marker changes from the company to the King. He can see his own men on the road, and he takes the step anyway.'],
     [495.4,0,'All seven clear','The last soldier is out. Mara’s brother reaches safety with less than a quarter of the shield’s strength left. He will return the favor.'],
     [507.2,0,'Take the high ground','The camp breaks apart under the King’s feet. The same road you fought to take now leads straight back to the citadel.'],
