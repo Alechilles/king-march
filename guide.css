@@ -151,14 +151,26 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
 #story .row,#combat .row{align-items:center}
 #story .row p,#combat .row p{max-width:53ch}
 .sequence,.target-list{display:grid}
-.sequence{grid-template-columns:repeat(6,minmax(0,1fr));scroll-margin-top:16px}
+#campaign,#stand{scroll-margin-top:32px}
+.sequence{grid-template-columns:.94fr 1.42fr 1.24fr 1.14fr .94fr 1.48fr 1.4fr;scroll-margin-top:16px}
 .sequence a,.target-list a{display:block;font:clamp(17px,1.57vw,23px)/1.2 var(--h);border-top:1px solid #516158;padding:15px 12px 18px;letter-spacing:-.015em}
+.sequence a{font-size:clamp(16px,1.47vw,21px);padding-inline:10px}
 .sequence a:hover,.target-list a:hover{color:var(--gold);background:#132825}
 .sequence a[aria-current],.target-list a[aria-current]{color:var(--gold);border-color:var(--gold);background:#21342d;box-shadow:inset 0 2px var(--gold)}
 .sequence a span,.target-list a span{font:600 12px/1.3 "Segoe UI",sans-serif;letter-spacing:.12em;color:var(--jade);display:block;margin-bottom:5px}
+.sequence a span{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+.sequence em{font-weight:400;font-style:normal;letter-spacing:0;color:#c3cec5;white-space:nowrap}
+.sequence [aria-current] em{color:var(--gold)}
 .sequence a[aria-current] span,.target-list a[aria-current] span{color:var(--gold)}
 .act,.anatomy{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);align-items:center;background:#102521;border:1px solid var(--line)}
 .act>a{cursor:zoom-in;display:block;background:#091a17}
+.act>.crossings{cursor:pointer}
+.crossings svg{display:block;width:100%;height:auto}
+.brief-link,.pager a{display:inline-block;color:var(--gold);border-bottom:1px solid #756846;font-size:15px}
+.brief-link{margin-top:16px}
+.brief-link:hover,.pager a:hover{color:var(--cream);border-color:currentColor}
+#stand{display:grid;grid-template-columns:1fr 27%;gap:5%;align-items:center}
+#stand a{cursor:zoom-in}
 .act img{aspect-ratio:16/9;object-fit:cover;object-position:58% 50%}
 .act figcaption,.targets{padding:clamp(22px,2.4vw,38px)}
 .act h3,.effect h3{margin:12px 0 15px;font-size:clamp(32px,2.85vw,43px)}
@@ -191,7 +203,7 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
 #design details{scroll-margin-top:18px}
 #design article>h3:first-child{margin-top:12px}
 #answer img{aspect-ratio:2/1}
-.act a:focus-visible{outline-offset:-4px}
+.act>a:focus-visible{outline-offset:-4px}
 #design th[scope=row]{width:21%;font-weight:500}
 #design .scroll table{min-width:630px}
 #design .scroll tbody tr:hover{background:#112420}
@@ -203,8 +215,8 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
  #story .row p,#combat .row p{max-width:45ch}
 }
 @media(min-width:761px) and (max-width:1030px){
- .sequence{grid-template-columns:repeat(3,1fr)}
- .sequence a{display:flex;align-items:center;gap:8px;font-size:19px}.sequence a span{margin-bottom:0}
+ .sequence{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .sequence a{grid-column:span 3;font-size:18px}.sequence a:nth-child(n+5){grid-column:span 4}
 
  .act{display:block}
  .act figcaption{display:grid;grid-template-columns:1fr 1.7fr;gap:8px 24px;align-items:start}
@@ -212,6 +224,7 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
  .act figcaption h3{margin:0}
  .act figcaption p{grid-column:2;grid-row:1/3}
  .act figcaption p+p{margin-top:0;grid-row:3}
+ .act .brief-link{grid-column:1;grid-row:3;justify-self:start;margin-top:4px}
  .targets{padding:18px}.target-list{margin:13px 0 17px}
  .target-list a{font-size:16px}.anatomy{grid-template-columns:1fr 1.14fr}
  .effect{min-height:237px}
@@ -222,7 +235,15 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
  header p{max-width:35ch}header .actions{gap:14px 19px;margin-top:23px}
  header>div{padding-bottom:0}
  header h1{max-width:11ch}
- .sequence{grid-template-columns:repeat(3,1fr)}
+ .sequence{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sequence a:last-child{grid-column:span 2;display:flex;align-items:center;gap:15px}
+ .sequence a:last-child span{margin-bottom:0}
+ .sequence a span{margin-bottom:4px}
+ #stand{grid-template-columns:1fr;gap:18px}
+ #stand a{order:-1}
+ #stand img{aspect-ratio:2.3;object-fit:cover;object-position:50% 58%}
+ #story .pager{align-items:flex-start}
+ #story .pager a{font-size:inherit}
  .sequence a{font-size:clamp(15px,3.76vw,20px);padding:10px 6px 12px}
  .act,.anatomy{display:block}
  .act img{width:100%;height:auto;aspect-ratio:16/9}
@@ -243,13 +264,12 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
  .actions .cta,.actions .sub{font-size:14px}
  header .actions{gap:12px}
  header p{font-size:18px}
- .sequence a{font-size:16px;min-height:69px;line-height:1.1}
+ .sequence a{font-size:16px;line-height:1.15}
  .target-list a{font-size:16px;padding-inline:2px}.target-list a span{font-size:11px}
  .targets{padding:17px}
 }
 @media(max-width:394px){
- .sequence{grid-template-columns:1fr 1fr}
- .sequence a{min-height:0;font-size:16px}
+ #story .pager{flex-direction:column-reverse;align-items:center;text-align:center}
  header small{letter-spacing:.09em;font-size:11px}
 }
 @media(max-width:359px){
@@ -278,6 +298,7 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
 .film-tools a:hover,.film-links a:hover,#stream-message a{text-decoration:underline;text-underline-offset:4px}
 #stream-message{padding:14px 16px;color:var(--gold)}
 #film .film-caption p{max-width:76ch}
+#memory-note a{white-space:normal;font-size:inherit}
 .reel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
 .reel button{display:block;padding:0;border:none;overflow:hidden;text-align:left;line-height:1.3}
 .reel span{flex-wrap:wrap;gap:4px 11px;padding:12px 0 4px;font:clamp(16px,1.3vw,20px)/1.2 var(--h)}
