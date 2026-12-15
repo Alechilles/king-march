@@ -1,0 +1,5 @@
+*.mp4 binary
+*.m4s binary
+*.m3u8 text eol=lf
+*.vtt text eol=lf
+vendor/*.min.js -diff -text
