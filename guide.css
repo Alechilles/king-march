@@ -258,3 +258,50 @@ header .actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;m
  header .actions{display:grid;justify-items:start}
  .sequence a{font-size:14px}
 }
+
+/* The Blue Scarf */
+.screen{position:relative;background:#000}
+#memory-film{aspect-ratio:2/1}
+#premiere{position:absolute;inset:0;display:flex;justify-content:flex-start;align-items:end;border:none;padding:clamp(16px,3.3vw,48px);background:linear-gradient(22deg,#061312b8,transparent 40%);width:100%}
+#premiere[hidden]{display:none}
+#premiere span{background:var(--gold);color:var(--ink);padding:.7em 1.3em;display:flex;gap:12px;align-items:center;font-weight:650;font-size:clamp(16px,1.5vw,20px)}
+#premiere:hover span{background:var(--cream)}
+#premiere:focus-visible{outline-offset:-4px}
+.film-tools,.reel span,.film-links a{display:flex;align-items:center}
+.film-tools{gap:14px;padding:16px 24px;font-size:16px;border-top:1px solid var(--line)}
+.film-tools label,.reel time{font-variant-numeric:tabular-nums;color:var(--gold)}
+.film-tools select{font:inherit;background:#132723;color:#fff4dd;padding:9px 13px;cursor:pointer;border:1px solid #466159;min-width:0;max-width:100%;flex:0 1 21em}
+.film-tools a{margin-left:auto;color:var(--jade);white-space:nowrap}
+.film-links{display:grid;gap:7px;min-width:min(100%,260px)}
+.film-links a{justify-content:space-between;gap:18px}
+.film-links span{font-size:14px;color:#b5cabc}
+.film-tools a:hover,.film-links a:hover,#stream-message a{text-decoration:underline;text-underline-offset:4px}
+#stream-message{padding:14px 16px;color:var(--gold)}
+#film .film-caption p{max-width:76ch}
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.reel button{display:block;padding:0;border:none;overflow:hidden;text-align:left;line-height:1.3}
+.reel span{flex-wrap:wrap;gap:4px 11px;padding:12px 0 4px;font:clamp(16px,1.3vw,20px)/1.2 var(--h)}
+.reel time{font:14px/1.4 "Segoe UI",sans-serif}
+.reel img{aspect-ratio:2;filter:saturate(.86)}
+.reel button:hover{color:var(--gold);background:none}
+.reel button:hover img{filter:brightness(1.14)}
+#retreat{stroke:#80d4ff;stroke-width:4;filter:drop-shadow(0 0 2px #132837)}
+.line.company:before{border-top:3px solid #80d4ff}
+#plot.outbound #pin {filter:drop-shadow(0 0 4px #80d4ff)}
+#plot.outbound #pin circle{stroke:#baedff;fill:#162b41}
+#plot.outbound #pin path{fill:#baedff}
+@media(max-width:940px){
+  .film-tools{padding:14px}
+  .reel{grid-template-columns:repeat(2,1fr);gap:20px 14px}
+}
+@media(max-width:640px){
+  .film-tools{display:grid;grid-template-columns:1fr auto;gap:9px 4px;font-size:15px}
+  .film-tools select{grid-row:2;grid-column:1/-1;width:100%}
+  .reel{gap:15px 10px;margin-top:24px}
+  .reel span{padding-top:7px;align-items:start;flex-direction:column}
+  .reel time{font-size:13px}
+  #premiere span{padding:.5em .9em;gap:7px}
+  #premiere svg{width:18px}
+  #film .caption{margin-top:15px}
+  .film-links{width:100%}
+}

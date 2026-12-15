@@ -115,6 +115,68 @@ scenes.forEach(b => b.onclick = () => watch(+b.dataset.sec))
 film.ontimeupdate = showScene
 showScene()
 
+// Only request the stream when the viewer asks to play it. Keep the original
+// downloadable even if MediaSource or the connection is unavailable.
+const memoryFilm = get('#memory-film')
+const premiere = get('#premiere')
+const sceneIndex = get('#scene-index')
+const manifest = 'blue/main.m3u8'
+let stream, targetTime = 0
+function filmUnavailable() {
+  stream?.destroy()
+  stream = undefined
+  memoryFilm.removeAttribute('src')
+  memoryFilm.load()
+  memoryFilm.controls = false
+  premiere.hidden = false
+  get('#stream-message').hidden = false
+}
+function watchMemory(time = 0) {
+  stopReplay()
+  film.pause()
+  get('#stream-message').hidden = true
+  premiere.hidden = true
+  memoryFilm.controls = true
+  memoryFilm.scrollIntoView({block:'center',behavior:'instant'})
+  targetTime = Math.min(876, time)
+  if (!memoryFilm.src && !stream) {
+    if (memoryFilm.canPlayType('application/vnd.apple.mpegurl')) {
+      memoryFilm.src = manifest
+    } else if (window.Hls?.isSupported()) {
+      stream = new Hls({ capLevelToPlayerSize: true, startPosition: targetTime, maxBufferLength: 24 })
+      stream.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) filmUnavailable() })
+      stream.loadSource(manifest)
+      stream.attachMedia(memoryFilm)
+    } else return filmUnavailable()
+  }
+  if (memoryFilm.readyState) memoryFilm.currentTime = targetTime
+  memoryFilm.play().catch(error => {
+    // On mobile, a second tap may be necessary to start playback with sound.
+    if (error.name === 'NotSupportedError') filmUnavailable()
+  })
+}
+memoryFilm.onloadedmetadata = () => { memoryFilm.currentTime = targetTime }
+memoryFilm.onplay = () => { film.pause(); stopReplay() }
+memoryFilm.onerror = () => { if (!stream && memoryFilm.src) filmUnavailable() }
+memoryFilm.ontimeupdate = () => {
+  if (memoryFilm.readyState && document.activeElement !== sceneIndex) {
+    const active = [...sceneIndex.options].filter(o => +o.value <= memoryFilm.currentTime).at(-1)
+    if (active) sceneIndex.value = active.value
+  }
+}
+sceneIndex.onchange = () => { watchMemory(+sceneIndex.value); memoryFilm.focus({preventScroll:true}) }
+premiere.onclick = () => watchMemory()
+premiere.hidden = false
+sceneIndex.disabled = false
+document.querySelectorAll('[data-film]').forEach(button => {
+  button.onclick = () => watchMemory(+button.dataset.film)
+})
+film.onplay = () => { memoryFilm.pause(); stopReplay() }
+get('#to-map').onclick = () => {
+  memoryFilm.pause()
+  setRoute('memory', memoryFilm.currentTime)
+}
+
 // Shared landmarks pair the observed arrival times in the two runs.
 const places = [
   ['High Barrows',404,72,0,0],
